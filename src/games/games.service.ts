@@ -14,4 +14,13 @@ export class GamesService {
     });
     return game;
   }
+
+  async findAllGames() {
+    try {
+      const allGames = await this.prisma.games.findMany();
+      return allGames;
+    } catch (error) {
+      throw new Error('Erro ao buscar todos os jogos');
+    }
+  }
 }

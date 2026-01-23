@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { PrismaService } from '@/common/prisma';
-import { GamesModule } from '@/modules/games';
+import { GamesModule } from '@/games';
 
 @Module({
   imports: [GamesModule],
