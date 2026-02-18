@@ -10,4 +10,13 @@ export class CreateGameDto {
   @IsNotEmpty()
   @MaxLength(100)
   content: string;
+
+  @ApiProperty({
+    description: 'The creator of the game',
+    example: 'John Doe',
+  })
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(100)
+  createBy: string;
 }
