@@ -15,12 +15,24 @@ export class GamesService {
     return game;
   }
 
-  async findAllGames() {
-    try {
-      const allGames = await this.prisma.games.findMany();
-      return allGames;
-    } catch (error) {
-      throw new Error('Erro ao buscar todos os jogos');
-    }
+  async findAllGames(page: number, limit: number) {
+    const allGames = await this.prisma.games.findMany({
+      skip: (page - 1) * limit,
+      take: limit,
+      orderBy: {
+        createdAt: 'desc',
+      },
+    });
+    return {
+      data: allGames,
+      total: allGames.length,
+      page,
+      limit,
+    };
+  }
+
+  async CountGames() {
+    const countGames = await this.prisma.games.count();
+    return countGames;
   }
 }
