@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '@/common/prisma';
 import { CreateGameDto } from './dto';
 
@@ -10,6 +10,12 @@ export class GamesService {
     const game = await this.prisma.games.create({
       data: {
         content: createGameDto.content,
+        gender: createGameDto.gender,
+        gamesStatus: {
+          create: {
+            statusId: createGameDto.statusId,
+          },
+        },
       },
     });
     return game;
@@ -34,5 +40,12 @@ export class GamesService {
   async CountGames() {
     const countGames = await this.prisma.games.count();
     return countGames;
+  }
+
+  async findGameById(id: number) {
+    const game = await this.prisma.games.findFirst({
+      where: { id },
+    });
+    return game;
   }
 }
