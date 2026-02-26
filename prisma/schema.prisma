@@ -14,10 +14,21 @@ model App {
 
 model Games {
   id        Int      @id @default(autoincrement())
+  gender    String?  
   content   String
   createdAt DateTime @default(now())
+  gamesStatus GamesStatus[]
 
   @@map("Games")
+}
+
+model GamesStatus {
+  id        Int      @id @default(autoincrement())
+  statusId  Int     
+  games     Games    @relation(fields: [gamesId], references: [id])
+  gamesId   Int
+
+  @@map("GamesStatus")
 }
 
 model User {
@@ -30,3 +41,4 @@ model User {
 
   @@map("User")
 }
+
