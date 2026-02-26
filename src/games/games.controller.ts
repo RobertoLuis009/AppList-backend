@@ -6,6 +6,8 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Param,
+  ParseIntPipe,
   Post,
   Query,
 } from '@nestjs/common';
@@ -59,5 +61,15 @@ export class GamesController {
     } catch (error) {
       throw new Error('Erro ao contar todos os jogos');
     }
+  }
+  @Get(':id')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Buscar jogo por ID' })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    description: 'Jogo encontrado com sucesso',
+  })
+  async findGameById(@Param('id', ParseIntPipe) id: number): Promise<any> {
+    return this.gamesService.findGameById(id);
   }
 }
